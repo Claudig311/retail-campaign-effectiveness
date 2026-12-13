@@ -1,0 +1,9 @@
+# Raw data: too large for GitHub, download from Kaggle (see data/README.md)
+data/raw/
+# DuckDB database files
+*.duckdb
+*.duckdb.wal
+# Office and OS temporary files
+~$*
+Thumbs.db
+desktop.ini
