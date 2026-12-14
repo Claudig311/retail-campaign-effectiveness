@@ -1,2 +1,56 @@
 # retail-campaign-effectiveness
 Retail campaign effectiveness: incremental sales and ROI by campaign type and customer segment, with SQL and Tableau
+
+# Data notes
+
+Source: dunnhumby, *The Complete Journey* ([Kaggle](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey)).
+About two years (days 1–711) of grocery purchases by 2,500 households of a US retailer, with marketing campaigns and coupons. Amounts are in US dollars.
+
+## How to get the data
+
+Raw files are not stored in this repository (`transaction_data.csv` exceeds GitHub's 100 MB limit).
+
+1. Download the dataset from Kaggle (free account required).
+2. Unzip the CSV files into `data/raw/`. `causal_data.csv` is not used and can be deleted.
+3. Run `sql/00_load_data.sql` in DuckDB.
+
+## Tables
+
+| Table (DuckDB name) | Source file | Rows | Grain (one row per…) | Key columns |
+| --- | --- | --- | --- | --- |
+| `transactions` | transaction_data.csv | 2,595,732 | product line in a basket | household_key, basket_id, product_id, day |
+| `households` | hh_demographic.csv | 801 | household with demographics | household_key |
+| `products` | product.csv | 92,353 | product | product_id |
+| `campaigns` | campaign_desc.csv | 30 | campaign | campaign |
+| `campaign_households` | campaign_table.csv | 7,208 | household × campaign received | household_key, campaign |
+| `coupons` | coupon.csv | 124,548 | coupon × product it applies to | coupon_upc, product_id, campaign |
+| `coupon_redemptions` | coupon_redempt.csv | 2,318 | coupon redeemed by a household | household_key, coupon_upc, campaign, day |
+
+## Main columns of `transactions`
+
+| Column | Meaning |
+| --- | --- |
+| `sales_value` | Amount received by the retailer, after loyalty and coupon-match discounts |
+| `retail_disc` | Loyalty card discount (stored as negative) |
+| `coupon_disc` | Manufacturer coupon discount (stored as negative) |
+| `coupon_match_disc` | Retailer's match of a manufacturer coupon (stored as negative) |
+| `day`, `week_no` | Day (1–711) and week (1–102) of the purchase; no calendar dates |
+
+## Data quality checks
+
+Queries in `sql/00_data_quality.sql`.
+
+| Check | Result | Action |
+| --- | --- | --- |
+| Missing values in key columns | 0 | None needed |
+| Zero or negative sales | 0 negative; 18,850 zero-value lines (0.7%); 14,466 zero-quantity lines (0.6%); 36 positive discounts | Keep in sales totals; exclude zero-quantity lines from product and basket counts |
+| Duplicate rows | 0 | None needed |
+| Transactions without product | 0 | None needed |
+| Campaign households without purchases | 0 | None needed |
+| Redemptions outside campaign window | 0 of 2,318 | None needed |
+| Campaigns per household | 1 to 17; only 268 of 1,584 targeted households (17%) received a single campaign | Campaign effects overlap: measure by campaign type and against never-targeted households |
+| Coverage | 2,500 households; 801 (32%) with demographics; 1,584 (63%) with at least one campaign; 916 (37%) never targeted | Demographic analysis covers a third of customers; never-targeted households form the control group |
+
+## Notes
+
+- Column names are uppercase in the files except `household_key`; DuckDB is case-insensitive.
