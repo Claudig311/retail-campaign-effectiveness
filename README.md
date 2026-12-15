@@ -79,3 +79,15 @@ Queries in `sql/00_data_quality.sql`.
 - **Campaigns go almost exclusively to the best customers** (98% of Champions) and rarely to new customers (25%). The key question is whether discounts to Champions are incremental or subsidise purchases they would make anyway.
 - Recency is measured against the last day of the data (day 711), so "at risk" is relative to a short window.
 
+## Campaign reach and redemption
+
+| Campaign type | Campaigns | Avg households per campaign | Redemption rate |
+| --- | --- | --- | --- |
+| Type A | 5 | ~800 | 16.0% |
+| Type B | 19 | ~140 | 7.9% |
+| Type C | 6 | ~100 | 7.7% |
+
+- **Personalised campaigns (Type A) redeem at twice the rate of the others.** Each Type A customer receives 16 coupons selected from their purchase history.
+- **Three Type A campaigns (8, 13, 18) account for 71% of all redemptions.**
+- **Small campaigns are unreliable on their own:** several have 12–17 targeted households, so one redemption moves the rate by 6–8 points. Results are compared by campaign type.
+- **Redemption follows loyalty:** 44% of targeted Champions redeem at least one coupon, versus 9% of Hibernating households. A redemption is not proof of extra spending; incremental sales are measured next.
