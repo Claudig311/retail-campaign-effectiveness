@@ -62,3 +62,20 @@ Queries in `sql/00_data_quality.sql`.
 - **Grocery dominates:** 51% of sales, followed by drugstore and general merchandise (13%).
 - **Campaigns target the best customers:** targeted households spend 4.4× more than never-targeted ones ($4,492 vs $1,029), mainly because they shop four times as often. This is selection bias, not campaign impact: a fair measure needs a before/after comparison against a control group.
 - **Income:** spend rises with income, but high-income bands have very few households and demographics cover only 32% of customers.
+
+## RFM segmentation
+
+| Segment | Households | % of sales | Median spend | % targeted by campaigns |
+| --- | --- | --- | --- | --- |
+| Champions | 511 (20%) | 45.7% | $5,887 | 98% |
+| Loyal | 527 (21%) | 25.6% | $2,911 | 92% |
+| At risk | 349 (14%) | 14.3% | $2,739 | 87% |
+| Hibernating | 651 (26%) | 7.2% | $665 | 20% |
+| Needs attention | 277 (11%) | 4.4% | $1,174 | 44% |
+| New or promising | 185 (7%) | 2.7% | $998 | 25% |
+
+- **Champions and Loyal households (41%) generate 71% of sales.**
+- **At-risk households are valuable:** their typical spend matches Loyal customers, but they have not shopped for a median of 18 days.
+- **Campaigns go almost exclusively to the best customers** (98% of Champions) and rarely to new customers (25%). The key question is whether discounts to Champions are incremental or subsidise purchases they would make anyway.
+- Recency is measured against the last day of the data (day 711), so "at risk" is relative to a short window.
+
