@@ -54,3 +54,11 @@ Queries in `sql/00_data_quality.sql`.
 ## Notes
 
 - Column names are uppercase in the files except `household_key`; DuckDB is case-insensitive.
+
+## Customer overview
+
+- **Typical household:** median spend of $2,158 over two years (mean $3,223), about one shopping trip a week, median basket of $27.4.
+- **Concentrated sales:** the top 20% of households generate 53% of sales; the bottom 20%, only 2.5%.
+- **Grocery dominates:** 51% of sales, followed by drugstore and general merchandise (13%).
+- **Campaigns target the best customers:** targeted households spend 4.4× more than never-targeted ones ($4,492 vs $1,029), mainly because they shop four times as often. This is selection bias, not campaign impact: a fair measure needs a before/after comparison against a control group.
+- **Income:** spend rises with income, but high-income bands have very few households and demographics cover only 32% of customers.
