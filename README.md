@@ -91,3 +91,13 @@ Queries in `sql/00_data_quality.sql`.
 - **Three Type A campaigns (8, 13, 18) account for 71% of all redemptions.**
 - **Small campaigns are unreliable on their own:** several have 12–17 targeted households, so one redemption moves the rate by 6–8 points. Results are compared by campaign type.
 - **Redemption follows loyalty:** 44% of targeted Champions redeem at least one coupon, versus 9% of Hibernating households. A redemption is not proof of extra spending; incremental sales are measured next.
+
+### Incremental sales (difference-in-differences)
+- Method: for each campaign, daily spend per household in a pre-window of equal length vs. during the campaign; treated households vs. a control group. DiD = (treated change) − (control change).
+- Control 1 (never-targeted households, n = 916): total net incremental sales ≈ −$37.5k across 30 campaigns (TypeA +$2.2k, TypeB −$35.5k, TypeC −$4.2k), ~0.5% of total sales. Campaigns of the same type showed opposite signs (e.g. campaign 18: +$19.8k; campaign 13: −$16.6k), suggesting noise rather than effect.
+- Control 1 is not comparable: never-targeted households spend ~6x less ($1–2/day vs. $8–14/day) and 57% are Hibernating. Treated households' pre-windows also overlap other campaigns.
+- Robustness check (Control 2: households targeted at some point but by no campaign overlapping the window): spend $5–6/day, much closer to the treated group. DiD remains negative for all types: TypeA −$0.15 (−1.9%), TypeB −$0.32 (−2.8%), TypeC −$0.39 (−3.3%) per household per day.
+- Control 2 size: 62–221+ households per campaign (minimum 62, campaign 15), above the 30-household threshold for all 30 campaigns. Campaign 15 has only 17 treated households and is not reliable.
+- Segment-level DiD is negative for all segments with adequate samples; Champions (10 control households) are not reliable.
+- **Conclusion: no evidence that campaigns generate incremental sales.** Coupons are mostly redeemed by Champions and Loyal customers, who would have bought anyway, so campaigns largely subsidise existing demand. TypeA (personalised) performs least badly.
+- Limitations: non-random assignment, overlapping campaigns, no confidence intervals.
