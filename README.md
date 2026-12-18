@@ -101,3 +101,38 @@ Queries in `sql/00_data_quality.sql`.
 - Segment-level DiD is negative for all segments with adequate samples; Champions (10 control households) are not reliable.
 - **Conclusion: no evidence that campaigns generate incremental sales.** Coupons are mostly redeemed by Champions and Loyal customers, who would have bought anyway, so campaigns largely subsidise existing demand. TypeA (personalised) performs least badly.
 - Limitations: non-random assignment, overlapping campaigns, no confidence intervals.
+
+### Coupon cost, ROI and significance
+**Coupon cost**
+- Campaign coupon cost was estimated by matching each redemption (`coupon_redemptions`) to the purchase line it discounted (same household, same day, product covered by the coupon, coupon discount < 0).
+- Only ~3% of all coupon discounts ($1.6k of $50.2k) can be attributed to the 30 campaigns; the rest are mainly manufacturer coupons unrelated to the retailer's campaigns.
+- 1,388 purchase lines were matched for 2,318 redemptions (~60%): some redemptions are recorded on a different day or on a product variant not listed in `coupons`. The attributed cost is therefore a lower bound.
+- Since it is unclear who funds each discount, cost is reported as a range: minimum = retailer match only ($206), maximum = full coupon discount ($1,549).
+- The data excludes printing, mailing and advertising costs, so true campaign costs are higher.
+
+**Why ROI % is not reported**
+- The known cost is tiny and incomplete, so ROI % is dominated by an unreliable denominator (e.g. TypeB ranges from −2,347% to −21,556%).
+- Results are reported as incremental sales in dollars, which depend only on sales data that is complete.
+
+| Campaign type | Incremental sales | Incremental margin (25%) |
+|---|---|---|
+| TypeA | −$26,595 | −$6,649 |
+| TypeB | −$32,656 | −$8,164 |
+| TypeC | −$5,839 | −$1,460 |
+
+- Results are robust to the gross-margin assumption: a higher margin scales the loss but cannot change its sign.
+
+**Campaign-level vs. type-level conclusions**
+- Campaign-level estimates are unstable (e.g. campaign 13 flips from −$16.6k to +$10.8k depending on the control group), so conclusions are drawn at campaign-type level, where both control groups agree.
+
+**Significance (95% confidence interval, alternative control group)**
+| Campaign type | DiD per household/day | 95% CI | Result |
+|---|---|---|---|
+| TypeA | −$0.15 | [−0.33; 0.03] | Not significant |
+| TypeB | −$0.32 | [−0.54; −0.10] | Significant |
+| TypeC | −$0.39 | [−0.86; 0.08] | Not significant |
+
+- **TypeA:** no evidence of an effect; even in the best case it would add only $0.03 per household per day.
+- **TypeB:** campaigns reduce spend by $0.10–$0.54 per household per day. With negative incremental sales, any additional cost only worsens the result, so they are not profitable.
+- **TypeC:** inconclusive due to the small sample (574 assignments vs. 2,655 for TypeB), although the estimate is the most negative of the three.
+- Caveat: the same household appears in several campaigns of the same type, so observations are not fully independent and the intervals are somewhat too narrow.
